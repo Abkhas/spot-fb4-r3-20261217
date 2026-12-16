@@ -4,6 +4,7 @@
 import { fittedText, fillRoundRect } from '../geometry/index.js';
 import { SCREEN } from './layout.js';
 import { THEME, FONT } from './theme.js';
+import { drawKindThumb } from './thumb.js';
 import { allDiffs } from '../core/registry.js';
 
 export function codexGroups() {
@@ -23,16 +24,24 @@ export function drawCodex(ctx) {
   fittedText(ctx, `${allDiffs().length} named kinds in ${groups.size} families`, 40, 66, 500, 12, FONT.body, THEME.dim, 'left');
   const cols = [...groups.entries()];
   const perCol = 6;
+  const cardW = 226;
+  const cardH = 88;
   cols.forEach(([family, kinds], i) => {
     const col = Math.floor(i / perCol);
     const row = i % perCol;
-    const x = 40 + col * 240;
-    const y = 96 + row * 86;
-    fillRoundRect(ctx, x, y, 226, 76, 8, THEME.ink);
-    fittedText(ctx, family.toUpperCase(), x + 10, y + 14, 200, 11, FONT.title, THEME.gold, 'left');
-    fittedText(ctx, `${kinds.length} kinds`, x + 216, y + 14, 60, 9, FONT.mono, THEME.dim, 'right');
-    const names = kinds.slice(0, 3).map((k) => k.label);
-    names.forEach((name, j) => fittedText(ctx, name, x + 10, y + 32 + j * 14, 206, 10, FONT.body, THEME.cream, 'left'));
-    if (kinds.length > 3) fittedText(ctx, `+${kinds.length - 3} more`, x + 216, y + 60, 60, 9, FONT.mono, THEME.dim, 'right');
+    const x = 20 + col * (cardW + 8);
+    const y = 88 + row * (cardH + 5);
+    fillRoundRect(ctx, x, y, cardW, cardH, 8, THEME.ink);
+    fittedText(ctx, family.toUpperCase(), x + 8, y + 12, 160, 10, FONT.title, THEME.gold, 'left');
+    fittedText(ctx, `${kinds.length}`, x + cardW - 8, y + 12, 40, 9, FONT.mono, THEME.dim, 'right');
+    kinds.slice(0, 4).forEach((kind, j) => {
+      drawKindThumb(ctx, kind, x + 8 + j * 53, y + 20, 50, 26);
+    });
+    const names = kinds.slice(0, 4).map((k) => k.label).join(' · ');
+    fittedText(ctx, names, x + 8, y + 58, cardW - 16, 9, FONT.body, THEME.cream, 'left');
+    const rest = kinds.slice(4).map((k) => k.label).join(' · ');
+    if (rest) fittedText(ctx, rest, x + 8, y + 70, cardW - 16, 9, FONT.body, THEME.dim, 'left');
+    fittedText(ctx, 'left form, then changed', x + 8, y + cardH - 8, cardW - 16, 8, FONT.mono, THEME.dim, 'left');
   });
+
 }

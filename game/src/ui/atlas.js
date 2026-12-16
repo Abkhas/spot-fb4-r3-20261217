@@ -7,7 +7,7 @@ import { SCREEN } from './layout.js';
 import { THEME, FONT } from './theme.js';
 import { SCALE } from '../core/scale.js';
 
-const CELL = 54;
+const CELL = 57;
 const GAP = 6;
 const COLS = 16;
 const ROWS = 9;
@@ -15,11 +15,11 @@ const ROWS = 9;
 export function drawAtlas(ctx, state = {}) {
   ctx.fillStyle = THEME.cardDeep;
   ctx.fillRect(0, 0, SCREEN.width, SCREEN.height);
-  fittedText(ctx, 'ATLAS', 40, 34, 200, 24, FONT.title, THEME.cream, 'left');
+  fittedText(ctx, `ATLAS  ${SCALE.plates} PLATES`, 40, 34, 460, 24, FONT.title, THEME.cream, 'left');
   const page = state.page ?? 0;
   const perPage = COLS * ROWS;
   const first = (page * perPage) % SCALE.plates;
-  fittedText(ctx, `plates ${String(first + 1).padStart(4, '0')}–${String(first + perPage).padStart(4, '0')} of ${SCALE.plates}`, 160, 34, 420, 12, FONT.body, THEME.dim, 'left');
+  fittedText(ctx, `page ${page + 1} · showing ${String(first + 1).padStart(4, '0')}–${String(first + perPage).padStart(4, '0')} · each cell is a full station`, 520, 34, 460, 12, FONT.body, THEME.dim, 'left');
   const x0 = (SCREEN.width - (COLS * CELL + (COLS - 1) * GAP)) / 2;
   const y0 = 64;
   for (let i = 0; i < perPage; i += 1) {
