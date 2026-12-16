@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { line, fillCircle } from '../../core/geometry.js';
+import { line, fillCircle } from '../../geometry/index.js';
 
 defineDiff({
   id: 'sign.stalkClock',

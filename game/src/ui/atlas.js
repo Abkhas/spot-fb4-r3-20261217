@@ -2,7 +2,7 @@
 // scale is visible as a wall of stations rather than a number.
 
 import { paintScene } from '../scene/compose.js';
-import { fittedText } from '../core/geometry.js';
+import { fittedText } from '../geometry/index.js';
 import { SCREEN } from './layout.js';
 import { THEME, FONT } from './theme.js';
 import { SCALE } from '../core/scale.js';

@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, fillCircle } from '../../core/geometry.js';
+import { fillRoundRect, fillCircle } from '../../geometry/index.js';
 
 definePainting({
   id: 'people.traveller',

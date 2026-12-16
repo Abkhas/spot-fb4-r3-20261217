@@ -1,7 +1,7 @@
 // The cover: the title, the mechanic in one line, and the real scale counts.
 // It is also the first screenshot, so it must read at a glance.
 
-import { fittedText, fillRoundRect, star } from '../core/geometry.js';
+import { fittedText, fillRoundRect, star } from '../geometry/index.js';
 import { SCREEN } from './layout.js';
 import { THEME, FONT } from './theme.js';
 import { SCALE } from '../core/scale.js';

@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { line, fillRoundRect } from '../../core/geometry.js';
+import { line, fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'trolley.strap',

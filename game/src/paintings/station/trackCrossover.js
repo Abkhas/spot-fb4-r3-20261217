@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { line } from '../../core/geometry.js';
+import { line } from '../../geometry/index.js';
 
 definePainting({
   id: 'station.trackCrossover',

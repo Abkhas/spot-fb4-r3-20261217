@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { ellipse, line, fillCircle } from '../../core/geometry.js';
+import { ellipse, line, fillCircle } from '../../geometry/index.js';
 
 defineDiff({
   id: 'cat.mouse',

@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { ellipse, fillCircle } from '../../core/geometry.js';
+import { ellipse, fillCircle } from '../../geometry/index.js';
 
 defineDiff({
   id: 'cat.sleep',

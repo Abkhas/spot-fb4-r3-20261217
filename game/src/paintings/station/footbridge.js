@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, polygon, line } from '../../core/geometry.js';
+import { fillRoundRect, polygon, line } from '../../geometry/index.js';
 
 definePainting({
   id: 'station.footbridge',

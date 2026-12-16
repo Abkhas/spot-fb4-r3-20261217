@@ -6,7 +6,7 @@
 import '../boot.js';
 import { allDiffs, allPaintings } from '../core/registry.js';
 import { SCALE, totals } from '../core/scale.js';
-import { plateFingerprint, buildSlips } from '../core/engine.js';
+import { plateFingerprint, buildSlips } from '../engine/index.js';
 import { scenePlan } from '../scene/compose.js';
 
 export function auditPlates(count = SCALE.plates) {

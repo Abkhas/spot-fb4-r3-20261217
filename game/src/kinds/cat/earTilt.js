@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillCircle, polygon } from '../../core/geometry.js';
+import { fillCircle, polygon } from '../../geometry/index.js';
 
 defineDiff({
   id: 'cat.ears',

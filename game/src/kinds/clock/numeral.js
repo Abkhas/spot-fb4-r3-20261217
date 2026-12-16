@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillCircle, fittedText } from '../../core/geometry.js';
+import { fillCircle, fittedText } from '../../geometry/index.js';
 
 defineDiff({
   id: 'clock.numeral',

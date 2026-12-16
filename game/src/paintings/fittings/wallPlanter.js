@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, line, ellipse } from '../../core/geometry.js';
+import { fillRoundRect, line, ellipse } from '../../geometry/index.js';
 
 definePainting({
   id: 'fittings.wallPlanter',

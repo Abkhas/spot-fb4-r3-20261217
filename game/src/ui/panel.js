@@ -1,15 +1,17 @@
 // One framed panel: the gold frame, the station scene clipped inside it, the
-// slips' changed forms on the right panel, the numbered ring badges over every
-// difference found, and the loupe's 2.2x circle when it is held.
+// slips' changed forms on the right panel, and the marks over both: numbered
+// rings on found slips, a red x on a wrong tap, a dashed ring on a rival-stolen
+// slip, the hint's dashed circle, and the loupe's 2.2x circle when held.
 
 import { paintScene } from '../scene/compose.js';
-import { paintSlip } from '../core/engine.js';
+import { paintSlip } from '../engine/index.js';
 import { slipsFor } from '../game/slips.js';
 import { PANEL } from '../core/plate.js';
-import { fillRoundRect, ring, fittedText, fillCircle } from '../core/geometry.js';
+import { fillRoundRect, ring, fittedText, fillCircle } from '../geometry/index.js';
 import { drawFrame } from './frame.js';
 import { LAYOUT } from './layout.js';
 import { THEME, FONT } from './theme.js';
+import { numberedRing, wrongCross, stolenRing, hintCircle } from './markers/index.js';
 
 export function drawPanel(ctx, origin, plate, side, state) {
   const { width: w, height: h } = LAYOUT.panel;
@@ -25,22 +27,35 @@ export function drawPanel(ctx, origin, plate, side, state) {
   if (side === 'right') {
     for (const slip of slips) paintSlip(ctx, slip, true);
   }
-  // The lamp's cool wash over the night.
   if (state.uvActive) {
     ctx.fillStyle = 'rgba(120, 90, 255, 0.22)';
     ctx.fillRect(0, 0, PANEL.width, PANEL.height);
   }
   ctx.restore();
-  // Found badges sit above the clip, numbered in find order.
+  const centre = (slot) => {
+    const slip = slips[slot];
+    return {
+      x: x + slip.box.x + slip.box.w / 2,
+      y: y + slip.box.y + slip.box.h / 2,
+      r: Math.max(13, Math.max(slip.box.w, slip.box.h) * 0.62),
+    };
+  };
   for (const found of state.found) {
-    const slip = slips[found.slot];
-    const c = { x: x + slip.box.x + slip.box.w / 2, y: y + slip.box.y + slip.box.h / 2 };
-    ring(ctx, c.x, c.y, LAYOUT.badge.radius, THEME.gold, 2);
-    ring(ctx, c.x, c.y, LAYOUT.badge.radius - 2.5, THEME.goldDeep, 1);
-    fillCircle(ctx, c.x, c.y, LAYOUT.badge.number + 1, THEME.ink);
-    fittedText(ctx, String(found.number), c.x, c.y, 14, 10, FONT.mono, THEME.gold);
+    const c = centre(found.slot);
+    numberedRing(ctx, c.x, c.y, c.r, found.number, THEME.gold);
   }
-  // The loupe: a magnified copy of the panel under the pointer, 2.2x.
+  for (const slot of state.stolen ?? []) {
+    const c = centre(slot);
+    stolenRing(ctx, c.x, c.y, c.r);
+  }
+  if (state.wrongTap != null) {
+    const c = { x: x + state.wrongTap.x, y: y + state.wrongTap.y };
+    wrongCross(ctx, c.x, c.y, 11);
+  }
+  if (state.hint != null) {
+    const c = centre(state.hint);
+    hintCircle(ctx, c.x, c.y, c.r + 22, state.hintPhase ?? 0);
+  }
   if (state.loupe && state.loupe.panel === sideIndex(side)) drawLoupe(ctx, origin, state.loupe);
 }
 

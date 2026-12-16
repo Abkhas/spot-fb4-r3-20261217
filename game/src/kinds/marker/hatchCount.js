@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { hatch, fillRoundRect } from '../../core/geometry.js';
+import { hatch, fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'marker.hatch',

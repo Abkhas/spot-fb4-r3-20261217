@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, polygon, ellipse } from '../../core/geometry.js';
+import { fillRoundRect, polygon, ellipse } from '../../geometry/index.js';
 
 definePainting({
   id: 'light.wallSconce',

@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { polygon } from '../../core/geometry.js';
+import { polygon } from '../../geometry/index.js';
 
 defineDiff({
   id: 'weather.icicleCount',

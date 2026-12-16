@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fittedText } from '../../core/geometry.js';
+import { fittedText } from '../../geometry/index.js';
 
 defineDiff({
   id: 'marker.lineNumber',

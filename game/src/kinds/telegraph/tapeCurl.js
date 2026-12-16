@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, line } from '../../core/geometry.js';
+import { fillRoundRect, line } from '../../geometry/index.js';
 
 defineDiff({
   id: 'telegraph.tapeCurl',

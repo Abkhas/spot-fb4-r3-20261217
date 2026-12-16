@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { ellipse } from '../../core/geometry.js';
+import { ellipse } from '../../geometry/index.js';
 
 definePainting({
   id: 'light.fogDrift',

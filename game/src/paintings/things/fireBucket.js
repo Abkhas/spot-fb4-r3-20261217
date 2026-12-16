@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, line } from '../../core/geometry.js';
+import { fillRoundRect, line } from '../../geometry/index.js';
 
 definePainting({
   id: 'things.fireBucket',

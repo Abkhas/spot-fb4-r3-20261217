@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillCircle } from '../../core/geometry.js';
+import { fillCircle } from '../../geometry/index.js';
 
 definePainting({
   id: 'light.moonDisc',

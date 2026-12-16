@@ -5,7 +5,7 @@
 // plate is still dense and bright.
 
 import { makeRng, shuffle, int, range } from '../core/rng.js';
-import { moodAt } from '../core/palette.js';
+import { moodAt } from '../palette/index.js';
 import { allPaintings } from '../core/registry.js';
 import { PANEL } from '../core/plate.js';
 
@@ -18,9 +18,9 @@ export function tierOf(plate) {
 
 /** How many paintings each tier crowds into one panel. */
 const TIER_COUNTS = {
-  1: { back: 3, mid: 4, floor: 5, small: 6 },
-  2: { back: 4, mid: 5, floor: 7, small: 8 },
-  3: { back: 5, mid: 6, floor: 9, small: 10 },
+  1: { back: 4, mid: 5, floor: 7, small: 8 },
+  2: { back: 5, mid: 6, floor: 9, small: 10 },
+  3: { back: 6, mid: 7, floor: 11, small: 12 },
 };
 
 /** Paintings grouped by family, so a layer picks from the families it needs. */
@@ -53,8 +53,8 @@ export function scenePlan(plate) {
   const layers = [
     ['back', 0, 0.42],
     ['mid', 0.3, 0.62],
-    ['floor', 0.5, 1],
-    ['small', 0.4, 1],
+    ['floor', 0.55, 1],
+    ['small', 0.35, 0.92],
   ];
   for (const [layer, top, bottom] of layers) {
     const pool = shuffle(rng, LAYERS[layer].flatMap((family) => groups.get(family) ?? []));
@@ -82,6 +82,10 @@ export function paintScene(ctx, plate) {
   ctx.fillRect(0, 0, PANEL.width, PANEL.height);
   ctx.fillStyle = mood.wallDeep;
   ctx.fillRect(0, PANEL.height * 0.18, PANEL.width, PANEL.height * 0.5);
+  ctx.fillStyle = mood.floorDeep;
+  ctx.fillRect(0, PANEL.height * 0.62, PANEL.width, PANEL.height * 0.38);
+  ctx.fillStyle = mood.floor;
+  ctx.fillRect(0, PANEL.height * 0.66, PANEL.width, PANEL.height * 0.34);
   const paintings = new Map(allPaintings().map((p) => [p.id, p]));
   for (const entry of plan.entries) {
     const painting = paintings.get(entry.id);

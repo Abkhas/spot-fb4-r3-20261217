@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, fillCircle, polygon } from '../../core/geometry.js';
+import { fillRoundRect, fillCircle, polygon } from '../../geometry/index.js';
 
 defineDiff({
   id: 'marker.postCap',

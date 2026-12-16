@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect } from '../../core/geometry.js';
+import { fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'rail.crossingSign',
@@ -13,6 +13,7 @@ defineDiff({
     ctx.lineTo(w / 2, h / 2);
     ctx.closePath();
     ctx.fill();
-    fillRoundRect(ctx, -w / 2 + 2, h / 2 - 3, w - 4, 2, 1, changed ? '#f2c14e' : '#f6e6c8');
+    fillRoundRect(ctx, -w / 2 + 2, h / 2 - 3, w - 4, 2, 1, '#f6e6c8');
+    if (changed) fillRoundRect(ctx, -w / 2 + 2, h / 2 - 6, w - 4, 2, 1, '#f2c14e');
   },
 });

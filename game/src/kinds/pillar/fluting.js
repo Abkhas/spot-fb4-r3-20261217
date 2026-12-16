@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, hatch } from '../../core/geometry.js';
+import { fillRoundRect, hatch } from '../../geometry/index.js';
 
 defineDiff({
   id: 'pillar.fluting',

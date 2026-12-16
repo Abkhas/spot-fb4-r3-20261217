@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect } from '../../core/geometry.js';
+import { fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'post.slot',

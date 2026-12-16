@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillCircle, star } from '../../core/geometry.js';
+import { fillCircle, star } from '../../geometry/index.js';
 
 defineDiff({
   id: 'lamps.beacon',

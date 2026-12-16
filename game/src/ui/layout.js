@@ -37,12 +37,12 @@ export function footerBox() {
 
 export function bankCarryBoxes() {
   const f = footerBox();
-  const width = 210;
+  const width = 190;
   const height = 44;
   const y = f.y + 8;
   return {
-    bank: { x: SCREEN.width / 2 - width - 14, y, width, height },
-    carry: { x: SCREEN.width / 2 + 14, y, width, height },
+    bank: { x: SCREEN.width - 2 * width - 34, y, width, height },
+    carry: { x: SCREEN.width - width - 24, y, width, height },
   };
 }
 

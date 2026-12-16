@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, fillCircle, ellipse } from '../../core/geometry.js';
+import { fillRoundRect, fillCircle, ellipse } from '../../geometry/index.js';
 
 definePainting({
   id: 'things.stationCat',

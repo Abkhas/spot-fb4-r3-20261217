@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { dotGrid } from '../../core/geometry.js';
+import { dotGrid } from '../../geometry/index.js';
 
 defineDiff({
   id: 'marker.tactile',

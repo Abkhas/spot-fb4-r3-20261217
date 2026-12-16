@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, fittedText } from '../../core/geometry.js';
+import { fillRoundRect, fittedText } from '../../geometry/index.js';
 
 defineDiff({
   id: 'sign.waitingRoom',

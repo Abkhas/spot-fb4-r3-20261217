@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { ellipse, fillRoundRect } from '../../core/geometry.js';
+import { ellipse, fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'cat.stripes',

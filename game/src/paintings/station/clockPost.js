@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, fillCircle, line } from '../../core/geometry.js';
+import { fillRoundRect, fillCircle, line } from '../../geometry/index.js';
 
 definePainting({
   id: 'station.clockPost',

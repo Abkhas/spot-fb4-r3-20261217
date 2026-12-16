@@ -1,7 +1,7 @@
 // The codex: every named difference kind, grouped by family, with the family's
 // count. It is the catalogue of what can slip in a plate.
 
-import { fittedText, fillRoundRect } from '../core/geometry.js';
+import { fittedText, fillRoundRect } from '../geometry/index.js';
 import { SCREEN } from './layout.js';
 import { THEME, FONT } from './theme.js';
 import { allDiffs } from '../core/registry.js';

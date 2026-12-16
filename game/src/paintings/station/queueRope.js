@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, line, fillCircle } from '../../core/geometry.js';
+import { fillRoundRect, line, fillCircle } from '../../geometry/index.js';
 
 definePainting({
   id: 'station.queueRope',

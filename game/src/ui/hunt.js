@@ -10,8 +10,8 @@ import { drawTools } from './tools.js';
 import { drawBankCarry } from './bankcarry.js';
 import { drawLog } from './log.js';
 import { THEME, FONT } from './theme.js';
-import { fittedText } from '../core/geometry.js';
-import { streakMultiplier } from '../core/scoring.js';
+import { fittedText } from '../geometry/index.js';
+import { streakMultiplier } from '../rules/index.js';
 import { diffCount } from '../game/run.js';
 
 export function huntView(run) {
@@ -27,6 +27,14 @@ export function huntView(run) {
     uvActive: run.uvActive > 0,
     loupe: run.loupe,
     loupeOn: run.loupeOn,
+    hint: run.hint,
+    hintActive: run.hintActive,
+    hintStock: run.hintStock,
+    hintPhase: run.hintPhase ?? 0,
+    stolen: run.stolen,
+    wrongTap: run.wrongTap,
+    rivalName: run.rivalName,
+    rivalNext: run.rivalTimer,
     pot: run.pot,
     streak: run.streak,
   };
@@ -50,9 +58,8 @@ export function drawHunt(ctx, run) {
   ctx.fillRect(0, fy, SCREEN.width, 1);
   drawBankCarry(ctx, state);
   drawTools(ctx, 24, fy + 10, state);
-  drawLog(ctx, 24, fy + 52, 300, 62, run.log);
-  fittedText(ctx, `ROUND ${run.round + 1}/3`, SCREEN.width - 24, fy + 20, 200, 11, FONT.mono, THEME.dim, 'right');
-  fittedText(ctx, `TOTAL ${run.total + run.pot}`, SCREEN.width - 24, fy + 38, 200, 13, FONT.mono, THEME.gold, 'right');
-  fittedText(ctx, 'found markers are numbered in find order', SCREEN.width - 24, fy + 60, 220, 9, FONT.body, THEME.dim, 'right');
+  drawLog(ctx, 24, fy + 50, 380, 64, run.log);
+  fittedText(ctx, `ROUND ${run.round + 1}/3  ·  TOTAL ${run.total + run.pot}`, 600, fy + 16, 180, 11, FONT.mono, THEME.gold, 'right');
+  fittedText(ctx, 'markers are numbered in find order', 600, fy + 32, 180, 9, FONT.body, THEME.dim, 'right');
   return origins;
 }

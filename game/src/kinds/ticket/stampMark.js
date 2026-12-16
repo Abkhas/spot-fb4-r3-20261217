@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { strokeRoundRect, fillRoundRect } from '../../core/geometry.js';
+import { strokeRoundRect, fillRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'ticket.stamp',

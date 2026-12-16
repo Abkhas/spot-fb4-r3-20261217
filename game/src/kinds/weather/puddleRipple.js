@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { ellipse } from '../../core/geometry.js';
+import { ellipse } from '../../geometry/index.js';
 
 defineDiff({
   id: 'weather.puddleRipple',

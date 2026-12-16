@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillCircle, ellipse } from '../../core/geometry.js';
+import { fillCircle, ellipse } from '../../geometry/index.js';
 
 defineDiff({
   id: 'weather.cloudLobes',

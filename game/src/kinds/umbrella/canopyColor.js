@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { line } from '../../core/geometry.js';
+import { line } from '../../geometry/index.js';
 
 defineDiff({
   id: 'umbrella.color',

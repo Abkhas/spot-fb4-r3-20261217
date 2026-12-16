@@ -1,7 +1,7 @@
 // The double gold frame around each panel, with a four-petal ornament at every
 // corner: an outer 5px rule, a 3px gap of card, an inner 2px rule.
 
-import { cornerFleur } from '../core/geometry.js';
+import { cornerFleur } from '../geometry/index.js';
 import { LAYOUT } from './layout.js';
 import { THEME } from './theme.js';
 

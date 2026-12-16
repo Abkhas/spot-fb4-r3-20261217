@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, polygon } from '../../core/geometry.js';
+import { fillRoundRect, polygon } from '../../geometry/index.js';
 
 defineDiff({
   id: 'suitcase.cornerCap',

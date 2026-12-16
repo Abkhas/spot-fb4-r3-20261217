@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { polygon, line, fillRoundRect } from '../../core/geometry.js';
+import { polygon, line, fillRoundRect } from '../../geometry/index.js';
 
 definePainting({
   id: 'station.roof',

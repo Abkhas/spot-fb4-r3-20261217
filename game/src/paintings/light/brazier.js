@@ -1,5 +1,5 @@
 import { definePainting } from '../../core/registry.js';
-import { fillRoundRect, polygon, fillCircle } from '../../core/geometry.js';
+import { fillRoundRect, polygon, fillCircle } from '../../geometry/index.js';
 
 definePainting({
   id: 'light.brazier',

@@ -1,7 +1,7 @@
 // The header strip: the game's name at the left, the named clock in the middle,
 // the plate and streak at the right. 58px tall on the fixed 1024x640 screen.
 
-import { fittedText, fillRoundRect } from '../core/geometry.js';
+import { fittedText, fillRoundRect } from '../geometry/index.js';
 import { SCREEN, LAYOUT } from './layout.js';
 import { THEME, FONT } from './theme.js';
 

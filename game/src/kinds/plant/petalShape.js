@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { star, fillCircle } from '../../core/geometry.js';
+import { star, fillCircle } from '../../geometry/index.js';
 
 defineDiff({
   id: 'plant.petal',

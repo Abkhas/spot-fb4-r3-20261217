@@ -1,5 +1,5 @@
 import { defineDiff } from '../../core/registry.js';
-import { fillRoundRect, strokeRoundRect } from '../../core/geometry.js';
+import { fillRoundRect, strokeRoundRect } from '../../geometry/index.js';
 
 defineDiff({
   id: 'trolley.caseColor',

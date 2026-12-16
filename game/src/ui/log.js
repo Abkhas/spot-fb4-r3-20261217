@@ -1,7 +1,7 @@
 // The named find log in the footer: one short line per event, newest last. A
 // rival's find is struck through, because it is not yours.
 
-import { fittedText, line } from '../core/geometry.js';
+import { fittedText, line } from '../geometry/index.js';
 import { THEME, FONT } from './theme.js';
 
 export function drawLog(ctx, x, y, w, h, entries) {

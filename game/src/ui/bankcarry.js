@@ -3,9 +3,9 @@
 // made before the clock or the streak runs out. Both buttons state the exact
 // stake and the exact loss.
 
-import { fillRoundRect, fittedText } from '../core/geometry.js';
+import { fillRoundRect, fittedText } from '../geometry/index.js';
 import { bankCarryBoxes } from './layout.js';
-import { bankCarryOffer } from '../core/scoring.js';
+import { bankCarryOffer } from '../rules/index.js';
 import { THEME, FONT } from './theme.js';
 
 export function drawBankCarry(ctx, state) {

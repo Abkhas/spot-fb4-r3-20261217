@@ -3,7 +3,7 @@
 // form, `changed: true` the right panel's. A difference is fair when both forms
 // are the same object, only different.
 
-import { line } from '../../core/geometry.js';
+import { line } from '../../geometry/index.js';
 
 /** A lamp's post and cap, shared by the lamp kinds. */
 export function lampPost(ctx, w, h, color, capColor, capY = -h / 2) {
